@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>习概期末复习题库——早起吃早餐</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="章节">
+      <div class="brand">
+        <div class="brand-mark">习</div>
+        <div>
+          <h1>期末复习题库——早起吃早餐</h1>
+          <p id="bankMeta">载入中</p>
+        </div>
+      </div>
+
+      <label class="search-box">
+        <i data-lucide="search"></i>
+        <input id="chapterSearch" type="search" placeholder="搜索章节">
+      </label>
+
+      <nav id="chapterList" class="chapter-list"></nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="modeLabel">章节练习</p>
+          <h2 id="quizTitle">请选择章节</h2>
+        </div>
+        <div class="actions">
+          <label class="toggle" title="题目乱序">
+            <input id="shuffleQuestions" type="checkbox">
+            <span>题目乱序</span>
+          </label>
+          <button id="startBtn" class="btn primary" type="button" title="开始答题">
+            <i data-lucide="play"></i>
+            <span>开始</span>
+          </button>
+          <button id="retryBtn" class="btn" type="button" title="重新作答">
+            <i data-lucide="rotate-ccw"></i>
+            <span>重做</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="score-strip" aria-label="答题数据">
+        <div>
+          <span>题数</span>
+          <strong id="statCount">0</strong>
+        </div>
+        <div>
+          <span>满分</span>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div>
+          <span>本次</span>
+          <strong id="statScore">--</strong>
+        </div>
+        <div>
+          <span>正确率</span>
+          <strong id="statRate">--</strong>
+        </div>
+      </section>
+
+      <section id="resultPanel" class="result-panel" hidden>
+        <div>
+          <p class="eyebrow">交卷结果</p>
+          <h3 id="resultTitle">--</h3>
+        </div>
+        <div class="result-grid">
+          <span id="resultCorrect">正确 0</span>
+          <span id="resultWrong">错误 0</span>
+          <span id="resultBlank">未答 0</span>
+        </div>
+      </section>
+
+      <form id="quizForm" class="question-list"></form>
+
+      <footer class="submitbar">
+        <button id="submitBtn" class="btn primary" type="button" title="交卷评分">
+          <i data-lucide="check-circle-2"></i>
+          <span>交卷</span>
+        </button>
+        <button id="wrongOnlyBtn" class="btn" type="button" title="只看错题" aria-pressed="false">
+          <i data-lucide="list-x"></i>
+          <span>错题</span>
+        </button>
+        <button id="allQuestionsBtn" class="btn" type="button" title="显示全部题目">
+          <i data-lucide="list"></i>
+          <span>全部</span>
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./data/questions.js"></script>
+  <script src="./app.js"></script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" onload="window.lucide && window.lucide.createIcons()"></script>
+</body>
+</html>
